@@ -118,7 +118,8 @@ def feed_item(n, heading="h3"):
 
 def structured(n):
     img = SITE + (n.get("image") or SHARE_IMG).replace(" ", "%20")
-    band = {"@type": "MusicGroup", "@id": SITE + "/#band", "name": "Tilt Guild", "url": SITE + "/"}
+    band = {"@type": "MusicGroup", "@id": SITE + "/#band", "name": "Tilt Guild", "url": SITE + "/",
+            "genre": ["Heavy rap metal", "Rap metal", "Groove metal", "Beatdown hardcore", "Hardcore"]}
     if n.get("type") == "show" and n.get("venue") and n.get("city"):
         start = when(n)
         end = datetime.fromisoformat(n["end"][:19]) if n.get("end") else start + timedelta(hours=3)
@@ -227,7 +228,7 @@ index = f"""
     <ol class="feed">{"".join(feed_item(n, "h2") for n in items)}</ol>
   </section>
 """
-write("news/index.html", page("News", "Tilt Guild news: new music, shows, press and band announcements from the rap metal band from Athens.",
+write("news/index.html", page("News", "Tilt Guild news: new music, shows, press and band announcements from the heavy rap metal band from Athens.",
                               "/news/", index))
 
 # ---------- latest posts on the home page ----------

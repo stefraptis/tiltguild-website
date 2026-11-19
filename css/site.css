@@ -46,8 +46,8 @@
 
 /* ---------- reset ---------- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-/* grows gently on wide screens (16px up to about 1780px, 22px on a 3440px ultrawide) */
-html { font-size: clamp(100%, 50% + 0.45vw, 137.5%); -webkit-text-size-adjust: 100%; color-scheme: dark; scroll-behavior: smooth; }
+/* grows only a little on wide screens: 16px up to about 2000px, 17px at 2560px, 18px at most */
+html { font-size: clamp(100%, 75% + 0.2vw, 112.5%); -webkit-text-size-adjust: 100%; color-scheme: dark; scroll-behavior: smooth; }
 body {
   min-height: 100vh;
   display: flex;
@@ -340,7 +340,7 @@ body.menu-open .bar-over { background: var(--ink); }
 .hero-copy { container-type: inline-size; }
 .hero-copy .tag { margin-bottom: 1.125rem; text-shadow: 0 1px 0.75rem rgba(0,0,0,.9), 0 0 2px rgba(0,0,0,.8); }
 .hero-title {
-  font-size: clamp(4rem, 16cqi, 13rem);
+  font-size: clamp(4rem, 16cqi, 10rem);
   margin-bottom: 1.75rem;
   animation: rise .9s var(--ease) both .1s;
 }
@@ -671,7 +671,7 @@ body.menu-open .bar-over { background: var(--ink); }
 .release-art img { width: 100%; aspect-ratio: 1; object-fit: cover; box-shadow: 0 1.875rem 5rem rgba(0,0,0,.6); }
 .release-info { container-type: inline-size; }
 .release-info .tag { margin-bottom: 1.125rem; }
-.release-title { font-size: clamp(3.25rem, 19cqi, 10rem); margin-bottom: 1.75rem; }
+.release-title { font-size: clamp(3.25rem, 19cqi, 8.5rem); margin-bottom: 1.75rem; }
 .specs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1373,3 +1373,6 @@ body.menu-open .bar-over { background: var(--ink); }
 .post-el p { color: var(--grey); margin-bottom: 1rem; }
 .post-el .sec-link { display: inline-block; margin-top: 0.5rem; }
 .post-more { border-top: 1px solid var(--line); padding-top: clamp(2rem, 4vw, 3rem); }
+
+/* text for screen readers and search engines only */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

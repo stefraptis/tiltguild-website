@@ -649,7 +649,7 @@
     var badge = r.badge || 'New release';
     $('#hero-copy').innerHTML =
       '<p class="tag label">' + esc(badge) + ', out now</p>' +
-      '<h1 class="display hero-title">' + esc(r.title) + '</h1>' +
+      '<h1 class="display hero-title"><span class="sr-only">Tilt Guild: </span>' + esc(r.title) + '</h1>' +
       '<div class="actions">' +
         (r.spotify ? '<a class="btn btn-accent" href="' + esc(r.spotify) + '" target="_blank" rel="noopener">' + icon('spotify') + 'Play on Spotify</a>' : '') +
         '<a class="btn" href="' + esc(r.url) + '">All platforms</a>' +
@@ -669,7 +669,7 @@
       .concat([['Merch: T-shirts and To Kolpo CDs', '/merch/']]);
     // "ticker": "last" in news.json puts that item at the end of the ticker, linking to the news list
     var last = items.filter(function (n) { return n.ticker === 'last'; }).map(function (n) { return [n.title, n.slug ? '/news/' + n.slug + '/' : '#news-h']; });
-    list = list.concat(last.length ? last : [['Rap metal from Athens', '/press/#bio']]);
+    list = list.concat(last.length ? last : [['Heavy rap metal from Athens', '/press/#bio']]);
     var ul = function (hidden) {
       return '<ul' + (hidden ? ' aria-hidden="true"' : '') + '>' + list.map(function (x) {
         return '<li>' + (x[1] ? '<a href="' + esc(x[1]) + '"' + linkAttrs(x[1]) + (hidden ? ' tabindex="-1"' : '') + '>' + esc(x[0]) + '</a>' : esc(x[0])) + '</li>';
