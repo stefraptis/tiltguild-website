@@ -236,8 +236,8 @@ main { flex: 1; }
   padding: 0 0.75rem;
   font-stretch: 100%;
   font-weight: 800;
-  font-size: 0.8125rem;
-  letter-spacing: 0.1em;
+  font-size: clamp(0.9375rem, 0.5rem + 0.6vw, 1.1875rem);   /* desktop menu: 15px on small laptops, about 17px at 1440px, 19px at most */
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   text-decoration: none; font-family: var(--display);
 }
@@ -290,8 +290,8 @@ main { flex: 1; }
 .menu nav a {
   font-stretch: 75%;
   font-weight: 900;
-  font-size: clamp(3.25rem, 16vw, 6rem);
-  line-height: 0.95;
+  font-size: clamp(2.5rem, 12.5vw, 4.5rem);   /* phone menu: about 49px on a 390px phone */
+  line-height: 1;
   text-transform: uppercase;
   text-decoration: none;
   padding: 0.25rem 0;
