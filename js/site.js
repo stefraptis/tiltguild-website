@@ -669,7 +669,7 @@
       .concat([['Merch: T-shirts and To Kolpo CDs', '/merch/']]);
     // "ticker": "last" in news.json puts that item at the end of the ticker, linking to the news list
     var last = items.filter(function (n) { return n.ticker === 'last'; }).map(function (n) { return [n.title, n.slug ? '/news/' + n.slug + '/' : '#news-h']; });
-    list = list.concat(last.length ? last : [['Heavy rap metal from Athens', '/press/#bio']]);
+    list = list.concat(last.length ? last : [['Groove hardcore rap metal from Athens', '/press/#bio']]);
     var ul = function (hidden) {
       return '<ul' + (hidden ? ' aria-hidden="true"' : '') + '>' + list.map(function (x) {
         return '<li>' + (x[1] ? '<a href="' + esc(x[1]) + '"' + linkAttrs(x[1]) + (hidden ? ' tabindex="-1"' : '') + '>' + esc(x[0]) + '</a>' : esc(x[0])) + '</li>';
