@@ -10,6 +10,30 @@
  "news": [
   {
    "type": "band",
+   "title": "Introducing our new logo",
+   "slug": "new-logo",
+   "description": "A new year. A new chapter. A new identity.",
+   "body": [
+    "It took time, a few wrong turns, and plenty of work to get here. But we found our direction, and more importantly, the sound we’ve been looking for.",
+    "Today, we introduce our new logo. A new mark for the same spirit, and a reflection of where we’re headed.",
+    "Big shout-out to [@elglu_tattoos](https://www.instagram.com/elglu_tattoos/) for bringing this new identity to life. Couldn’t have asked for a better person to put it on paper.",
+    "We’re starting fresh. This is Tilt Guild.",
+    "**PROTECT THE GUILD. STAY TILTED.**",
+    "[#hardcoremusic](https://www.instagram.com/explore/tags/hardcoremusic/) [#rapmetal](https://www.instagram.com/explore/tags/rapmetal/) [#groovemetal](https://www.instagram.com/explore/tags/groovemetal/) [#newlogo](https://www.instagram.com/explore/tags/newlogo/)"
+   ],
+   "summary": "A new year, a new chapter: Tilt Guild introduces its new logo, drawn by @elglu_tattoos. A new mark for the same spirit, and a sign of where the band is headed.",
+   "image": "/images/share/new-logo.jpg",
+   "figure": {
+    "src": "/images/news/new-logo-1600.webp",
+    "alt": "The new Tilt Guild logo: the band name in sharp, flowing calligraphic letters with long thin swirls, white on black",
+    "width": 1600,
+    "height": 900
+   },
+   "date": "2026-12-27T12:00:00",
+   "page": "/news/new-logo/"
+  },
+  {
+   "type": "band",
    "title": "Tilt Guild and guitarist Stephanos Grapsas part ways",
    "slug": "stephanos-grapsas-part-ways",
    "description": "After three years in the basement together, Stephanos Grapsas and Tilt Guild have made the shared decision to go our separate ways.",

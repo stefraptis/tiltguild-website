@@ -27,7 +27,7 @@ except Exception:  # no time zone data: times go out without an offset
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://www.tiltguild.com"
-SHARE_IMG = "/images/share/tilt-guild.jpg"
+SHARE_IMG = "/images/share/tilt-guild.jpg?v=2"
 HOME_COUNT = 5
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 KINDS = {"release": "Release", "show": "Show", "press": "Press"}
@@ -85,9 +85,34 @@ def action(item, fallback=True):
     return None
 
 
+LINK = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+|/[^)\s]*)\)")
+BOLD = re.compile(r"\*\*(.+?)\*\*")
+
+
+def rich(text):
+    """Post text with [words](https://...) links and **bold**; everything else is shown as typed."""
+    out = escape(text)
+    out = LINK.sub(lambda m: f'<a href="{m.group(2)}"{link_attrs(m.group(2))}>{m.group(1)}</a>', out)
+    return BOLD.sub(r"<strong>\1</strong>", out)
+
+
+def plain(text):
+    """The same text without link and bold marks, for lists and search descriptions."""
+    return BOLD.sub(r"\1", LINK.sub(r"\1", text or ""))
+
+
 def paras(lines, cls=""):
     c = f' class="{cls}"' if cls else ""
-    return "".join(f"<p{c}{lang(t)}>{escape(t)}</p>" for t in lines or [])
+    return "".join(f"<p{c}{lang(t)}>{rich(t)}</p>" for t in lines or [])
+
+
+def figure(n):
+    """An optional picture under the title: "figure": {"src", "alt", "width", "height"}."""
+    f = n.get("figure")
+    if not f:
+        return ""
+    size = f' width="{int(f["width"])}" height="{int(f["height"])}"' if f.get("width") and f.get("height") else ""
+    return (f'<figure class="post-figure"><img src="{escape(f["src"])}" alt="{escape(f.get("alt", ""))}"{size} decoding="async"></figure>')
 
 
 # ---------- posts ----------
@@ -143,7 +168,7 @@ def structured(n):
             "datePublished": iso(when(n)), "image": [img], "url": SITE + n["page"],
             "mainEntityOfPage": SITE + n["page"], "inLanguage": "en",
             "author": band, "publisher": {"@type": "Organization", "name": "Tilt Guild", "url": SITE + "/",
-                                          "logo": {"@type": "ImageObject", "url": SITE + "/images/logos/apple-touch-icon.png"}}}
+                                          "logo": {"@type": "ImageObject", "url": SITE + "/images/logos/apple-touch-icon-v2.png"}}}
 
 
 TEMPLATE = (ROOT / "_build/page.html").read_text(encoding="utf-8")
@@ -205,6 +230,7 @@ for i, n in enumerate(items):
     <p class="post-kind label">{kind}<span>{day_s} {year}</span></p>
     <h1 class="display post-title"{lang(n["title"])}>{escape(n["title"])}</h1>
     {where}
+    {figure(n)}
     <div class="post-body">
       <p class="post-lede"{lang(n.get("description"))}>{escape(n.get("description", ""))}</p>
       {paras(n.get("body"))}
