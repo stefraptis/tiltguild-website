@@ -93,9 +93,15 @@
     <!-- news:start -->
     <url>
         <loc>https://www.tiltguild.com/news/</loc>
-        <lastmod>2026-12-27</lastmod>
+        <lastmod>2026-12-29</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://www.tiltguild.com/news/new-guitarist-panagiotis/</loc>
+        <lastmod>2026-12-29</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.5</priority>
     </url>
     <url>
         <loc>https://www.tiltguild.com/news/new-logo/</loc>

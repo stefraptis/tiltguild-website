@@ -112,7 +112,9 @@ def figure(n):
     if not f:
         return ""
     size = f' width="{int(f["width"])}" height="{int(f["height"])}"' if f.get("width") and f.get("height") else ""
-    return (f'<figure class="post-figure"><img src="{escape(f["src"])}" alt="{escape(f.get("alt", ""))}"{size} decoding="async"></figure>')
+    tall = f.get("width") and f.get("height") and int(f["height"]) > int(f["width"])
+    cls = "post-figure is-portrait" if tall else "post-figure"
+    return (f'<figure class="{cls}"><img src="{escape(f["src"])}" alt="{escape(f.get("alt", ""))}"{size} decoding="async"></figure>')
 
 
 # ---------- posts ----------

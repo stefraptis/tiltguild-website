@@ -10,6 +10,28 @@
   "news": [
     {
       "type": "band",
+      "title": "Meet our new guitarist, Panagiotis",
+      "slug": "new-guitarist-panagiotis",
+      "description": "Every journey has its turns. Ours had a few more than expected.",
+      "body": [
+        "After a long road, we’re moving forward with a new addition to the Guild.",
+        "Meet our new guitarist: [@_panoskar_](https://www.instagram.com/_panoskar_/)",
+        "And what better day to welcome him than his birthday? Happy birthday, [@_panoskar_](https://www.instagram.com/_panoskar_/) ! Here’s to what’s ahead.",
+        "**Welcome to Tilt Guild.**",
+        "A special shout-out to [@abaddont78](https://www.instagram.com/abaddont78/) for going above and beyond to capture these shots. We appreciate the effort, dedication, and hard work behind them."
+      ],
+      "summary": "Tilt Guild welcomes its new guitarist, Panagiotis (@_panoskar_). After a long road, the groove hardcore rap metal band from Athens moves forward.",
+      "image": "/images/share/new-guitarist.jpg",
+      "figure": {
+        "src": "/images/news/panagiotis-welcome.webp",
+        "alt": "Panagiotis, Tilt Guild's new guitarist, standing in a field in front of an abandoned building, a white electric guitar at his feet",
+        "width": 819,
+        "height": 1229
+      },
+      "date": "2026-12-29T12:00:00"
+    },
+    {
+      "type": "band",
       "title": "Introducing our new logo",
       "slug": "new-logo",
       "description": "A new year. A new chapter. A new identity.",
@@ -53,9 +75,9 @@
       },
       "url": "/contact/",
       "action": "Get in touch",
-      "ticker": "last",
       "date": "2026-09-26T00:00:00",
-      "summary": "After three years, Tilt Guild and guitarist Stephanos Grapsas part ways. The band goes on, new music is coming, and we're looking for a guitarist in Athens."
+      "summary": "After three years, Tilt Guild and guitarist Stephanos Grapsas part ways. The band goes on, new music is coming, and we're looking for a guitarist in Athens.",
+      "ticker": false
     },
     {
       "type": "show",
